@@ -43,6 +43,13 @@ header { display: flex; justify-content: flex-end; padding: 1.5rem 0; }
 .theme { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; transition: color 0.15s, background-color 0.15s; }
 .theme:hover { background: var(--accent-soft); }
 .theme:hover { color: var(--accent); }
+/* Moon phase toggle: the shadow sits off the disc in light mode (full moon)
+   and slides over it in dark mode, leaving a crescent. */
+.moon-craters { fill: rgba(180, 130, 20, 0.25); }
+.moon-shadow { fill: #1f2a44; transform: translateX(19px); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
+[data-theme="dark"] .moon-shadow { transform: translateX(5px); }
+.theme svg { transition: transform 0.6s ease; }
+.theme:active svg { transform: rotate(-12deg) scale(0.92); }
 
 /* Fade-up as things scroll into view (see useReveal.ts) */
 .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: var(--d, 0ms); }

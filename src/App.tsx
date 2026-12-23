@@ -21,7 +21,7 @@ export default function App() {
           aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           title={theme === "dark" ? "Light mode" : "Dark mode"}
         >
-          {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+          <MoonPhase />
         </button>
       </header>
 
@@ -135,19 +135,27 @@ export default function App() {
   );
 }
 
-function SunIcon() {
+// A yellow moon with a navy shadow that slides across it: full moon in light
+// mode, crescent in dark mode. The animation itself is CSS (.moon-shadow).
+function MoonPhase() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <defs>
+        <clipPath id="moon-disc">
+          <circle cx="12" cy="12" r="9" />
+        </clipPath>
+        <radialGradient id="moon-light" cx="38%" cy="35%" r="70%">
+          <stop offset="0%" stopColor="#ffe680" />
+          <stop offset="100%" stopColor="#f2c230" />
+        </radialGradient>
+      </defs>
+      <circle cx="12" cy="12" r="9" fill="url(#moon-light)" />
+      <g clipPath="url(#moon-disc)">
+        <circle className="moon-craters" cx="9" cy="10" r="1.6" />
+        <circle className="moon-craters" cx="14.5" cy="14" r="1.1" />
+        <circle className="moon-craters" cx="13" cy="7.5" r="0.8" />
+        <circle className="moon-shadow" cx="12" cy="12" r="9.4" />
+      </g>
     </svg>
   );
 }

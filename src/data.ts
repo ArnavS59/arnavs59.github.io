@@ -8,7 +8,8 @@ export const profile = {
   bio: [] as string[],
   // The About section: one paragraph per item. ~~text~~ is shown struck through.
   about: [
-    "I build AI applications, and try to make them good products people actually use.",
+    "I'm an AI Engineer at Voiceline, where I build AI applications and try to make them good products end users actually use.",
+    "I hold an MSc in Computer Science from the Technical University of Munich (TUM).",
     "Outside of work, I like exploring new places, playing table tennis and trying out new recipes.",
   ],
   links: [

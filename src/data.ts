@@ -9,7 +9,7 @@ export const profile = {
   // The About section: one paragraph per item. ~~text~~ is shown struck through.
   about: [
     "I build AI applications, and try to make them good products people actually use.",
-    "Outside of work, I like exploring new places, playing table tennis and trying out new recipes. Also ~~a Manchester United supporter~~ experienced in tackling hallucinations.",
+    "Outside of work, I like exploring new places, playing table tennis and trying out new recipes.",
   ],
   links: [
     { label: "GitHub", url: "https://github.com/arnavs59" },

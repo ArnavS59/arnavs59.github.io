@@ -32,7 +32,7 @@ export type Job = {
 export const work: Job[] = [
   {
     company: "Voiceline",
-    role: "ML Engineer",
+    role: "AI Engineer",
     url: "https://voiceline.ai",
     when: "2026 – now",
     line: "building real-time voice agents for sales teams",
